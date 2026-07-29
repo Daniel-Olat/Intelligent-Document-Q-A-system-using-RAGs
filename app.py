@@ -19,6 +19,7 @@ except ImportError:
 
 GENERATION_MODEL = "gemini-2.0-flash"
 EMBEDDING_MODEL = "gemini-embedding-2"
+MAX_GENERATION_CONTEXT_CHARS = 12000
 
 
 @dataclass
@@ -133,7 +134,7 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     return float(np.dot(vector_a, vector_b) / denominator)
 
 
-def limit_context(text: str, max_chars: int = 30000) -> str:
+def limit_context(text: str, max_chars: int = MAX_GENERATION_CONTEXT_CHARS) -> str:
     if len(text) <= max_chars:
         return text
     return text[:max_chars].rsplit(" ", 1)[0]
@@ -172,6 +173,19 @@ def parse_json_response(text: str) -> dict[str, Any]:
         return json.loads(match.group(0))
 
 
+def friendly_api_error(exc: Exception) -> str:
+    message = str(exc)
+    if "429" in message or "RESOURCE_EXHAUSTED" in message or "quota" in message.lower():
+        retry_match = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+)s", message)
+        retry_text = f" Wait about {retry_match.group(1)} seconds and try again." if retry_match else ""
+        return (
+            "Gemini quota/rate limit was reached for this API key or project."
+            f"{retry_text} You can also use a different Gemini API key/project, enable billing, "
+            "request fewer questions, or narrow the section prompt to reduce token usage."
+        )
+    return message
+
+
 def generate_questions(
     client: genai.Client,
     context: str,
@@ -201,7 +215,7 @@ Rules:
 }}
 
 Document context:
-{context}
+{limit_context(context)}
 """.strip()
 
     response = client.models.generate_content(
@@ -344,7 +358,7 @@ def render_generation_form() -> None:
             st.session_state.score = None
             save_active_tab()
     except Exception as exc:
-        st.error(f"Could not generate questions: {exc}")
+        st.error(f"Could not generate questions: {friendly_api_error(exc)}")
 
 
 def render_quiz() -> None:

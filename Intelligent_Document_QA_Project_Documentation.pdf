@@ -1,0 +1,708 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 6
+/Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 663
+>>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 54 730 Tm
+(Intelligent Document Q&A System) Tj
+/F1 12 Tf
+1 0 0 1 54 688 Tm
+(Technical Documentation) Tj
+/F1 12 Tf
+1 0 0 1 54 658 Tm
+(Project: Streamlit + RAG-style retrieval + Google Gemini API) Tj
+/F1 12 Tf
+1 0 0 1 54 628 Tm
+(This document explains the basic functionality of Retrieval-Augmented Generation \(RAG\) in) Tj
+/F1 12 Tf
+1 0 0 1 54 608 Tm
+(beginner-friendly language, then breaks down how this project was built and where each RAG) Tj
+/F1 12 Tf
+1 0 0 1 54 588 Tm
+(idea appears in the code.) Tj
+/F1 10 Tf
+1 0 0 1 54 546 Tm
+(Generated for the Intelligent Document Q&A Streamlit project.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 1) Tj
+ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 4053
+>>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 730 Tm
+(1. What Is RAG-) Tj
+/F1 10.5 Tf
+1 0 0 1 54 700 Tm
+(RAG means Retrieval-Augmented Generation. It is a way of making an AI system answer or) Tj
+/F1 10.5 Tf
+1 0 0 1 54 685 Tm
+(generate content using information retrieved from a trusted source, instead of relying only on) Tj
+/F1 10.5 Tf
+1 0 0 1 54 670 Tm
+(what the model already knows.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 648 Tm
+(A normal language model can generate fluent text, but it may not know the exact contents of a) Tj
+/F1 10.5 Tf
+1 0 0 1 54 633 Tm
+(private document uploaded by a user. RAG solves this by first retrieving the most relevant) Tj
+/F1 10.5 Tf
+1 0 0 1 54 618 Tm
+(parts of the document, then giving those parts to the language model as context.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 596 Tm
+(In simple terms, RAG works like an open-book exam. The AI does not just guess from memory. It) Tj
+/F1 10.5 Tf
+1 0 0 1 54 581 Tm
+(first opens the relevant pages, reads the useful parts, and then answers based on those pages.) Tj
+/F2 14 Tf
+1 0 0 1 54 555 Tm
+(2. The Main Parts of a RAG System) Tj
+/F1 10.5 Tf
+1 0 0 1 54 525 Tm
+(Document ingestion: The system accepts a source document such as a PDF, Word file, or text) Tj
+/F1 10.5 Tf
+1 0 0 1 54 510 Tm
+(file. The goal is to extract readable text that can be processed by the application.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 488 Tm
+(- Chunking: Large documents are broken into smaller pieces called chunks. This matters) Tj
+/F1 10.5 Tf
+1 0 0 1 66 473 Tm
+(because AI models and embedding models have limits, and smaller chunks make it easier to) Tj
+/F1 10.5 Tf
+1 0 0 1 66 458 Tm
+(find the exact section related to a question.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 439 Tm
+(- Embedding: Each chunk is converted into a numerical representation called an) Tj
+/F1 10.5 Tf
+1 0 0 1 66 424 Tm
+(embedding. An embedding is a list of numbers that captures the meaning of the text.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 409 Tm
+(Similar ideas should have embeddings that are close to each other.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 390 Tm
+(Query embedding: The user prompt, such as a section name or topic, is also converted into an) Tj
+/F1 10.5 Tf
+1 0 0 1 54 375 Tm
+(embedding. This allows the system to compare the user request with the document chunks.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 353 Tm
+(Similarity matching: The system compares the query embedding against the chunk embeddings) Tj
+/F1 10.5 Tf
+1 0 0 1 54 338 Tm
+(using a similarity score. The chunks with the highest similarity are treated as the most) Tj
+/F1 10.5 Tf
+1 0 0 1 54 323 Tm
+(relevant context.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 301 Tm
+(- Generation: The selected context is placed inside a prompt template and sent to a) Tj
+/F1 10.5 Tf
+1 0 0 1 66 286 Tm
+(generative model. The model produces the final output, in this project a set of) Tj
+/F1 10.5 Tf
+1 0 0 1 66 271 Tm
+(multiple-choice questions.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 252 Tm
+(Grounding: Because the model receives retrieved document text, the generated questions are) Tj
+/F1 10.5 Tf
+1 0 0 1 54 237 Tm
+(grounded in the uploaded document rather than being invented from general knowledge.) Tj
+/F2 14 Tf
+1 0 0 1 54 211 Tm
+(3. Why RAG Is Useful for Document Q&A) Tj
+/F1 10.5 Tf
+1 0 0 1 54 181 Tm
+(RAG is useful when users want an AI system to work with documents that are private, recent,) Tj
+/F1 10.5 Tf
+1 0 0 1 54 166 Tm
+(long, or not already known by the model.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 144 Tm
+(For this project, the goal is not just to chat with a document. The system uses the same RAG) Tj
+/F1 10.5 Tf
+1 0 0 1 54 129 Tm
+(idea to generate assessment questions from the uploaded material. If the user asks for) Tj
+/F1 10.5 Tf
+1 0 0 1 54 114 Tm
+(questions from a specific section, retrieval helps locate that section. If the user gives no) Tj
+/F1 10.5 Tf
+1 0 0 1 54 99 Tm
+(section prompt, the app uses the broader document context.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 77 Tm
+(This makes the application more accurate and more flexible than a simple prompt that sends a) Tj
+/F1 10.5 Tf
+1 0 0 1 54 62 Tm
+(whole document blindly to the model.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 2) Tj
+ET
+endstream
+endobj
+10 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 11 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 3595
+>>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 730 Tm
+(4. Project Overview) Tj
+/F1 10.5 Tf
+1 0 0 1 54 700 Tm
+(This project is an Intelligent Document Q&A system built with Streamlit and the Google Gemini) Tj
+/F1 10.5 Tf
+1 0 0 1 54 685 Tm
+(API. The user uploads a document, optionally enters a section or topic, chooses the number of) Tj
+/F1 10.5 Tf
+1 0 0 1 54 670 Tm
+(questions, and generates multiple-choice questions.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 648 Tm
+(After generation, the user selects answers. The app checks the selected option against the) Tj
+/F1 10.5 Tf
+1 0 0 1 54 633 Tm
+(correct answer returned by Gemini, calculates the score, and displays corrections with) Tj
+/F1 10.5 Tf
+1 0 0 1 54 618 Tm
+(explanations.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 596 Tm
+(The interface also supports repeated use. A user can generate another quiz in the same tab or) Tj
+/F1 10.5 Tf
+1 0 0 1 54 581 Tm
+(open a new quiz tab from the sidebar.) Tj
+/F2 14 Tf
+1 0 0 1 54 555 Tm
+(5. Feature 1: Streamlit Interface) Tj
+/F1 10.5 Tf
+1 0 0 1 54 525 Tm
+(The Streamlit interface is the user-facing layer of the system. It provides the upload field,) Tj
+/F1 10.5 Tf
+1 0 0 1 54 510 Tm
+(section/topic prompt, number-of-questions input, generated MCQs, answer options, score,) Tj
+/F1 10.5 Tf
+1 0 0 1 54 495 Tm
+(corrections, and quiz tab controls.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 473 Tm
+(In the code, the main interface is organized through functions such as render_sidebar\(\),) Tj
+/F1 10.5 Tf
+1 0 0 1 54 458 Tm
+(render_generation_form\(\), render_quiz\(\), and render_results\(\). This keeps each part of the UI) Tj
+/F1 10.5 Tf
+1 0 0 1 54 443 Tm
+(focused on one responsibility.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 421 Tm
+(The sidebar stores the Gemini API key and handles quiz tabs. The main page handles document) Tj
+/F1 10.5 Tf
+1 0 0 1 54 406 Tm
+(upload, generation, answering, and feedback.) Tj
+/F2 14 Tf
+1 0 0 1 54 380 Tm
+(6. Feature 2: Document Upload and Text Extraction) Tj
+/F1 10.5 Tf
+1 0 0 1 54 350 Tm
+(The app accepts PDF, DOCX, TXT, and Markdown files. This is the ingestion stage of the RAG) Tj
+/F1 10.5 Tf
+1 0 0 1 54 335 Tm
+(pipeline.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 313 Tm
+(For PDFs, the project uses PdfReader from pypdf to extract text from each page. For DOCX) Tj
+/F1 10.5 Tf
+1 0 0 1 54 298 Tm
+(files, it uses python-docx. For plain text and Markdown, it decodes the uploaded bytes into) Tj
+/F1 10.5 Tf
+1 0 0 1 54 283 Tm
+(readable text.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 261 Tm
+(This functionality appears in extract_document_text\(\), read_pdf\(\), read_docx\(\), and) Tj
+/F1 10.5 Tf
+1 0 0 1 54 246 Tm
+(read_text\(\). After extraction, extra blank lines are cleaned so the document is easier to) Tj
+/F1 10.5 Tf
+1 0 0 1 54 231 Tm
+(chunk and process.) Tj
+/F2 14 Tf
+1 0 0 1 54 205 Tm
+(7. Feature 3: Chunking the Document) Tj
+/F1 10.5 Tf
+1 0 0 1 54 175 Tm
+(Chunking is one of the most important RAG steps. Instead of sending or searching the whole) Tj
+/F1 10.5 Tf
+1 0 0 1 54 160 Tm
+(document as one huge block, the app splits the text into manageable word-based chunks.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 138 Tm
+(The chunk_text\(\) function creates chunks of about 1200 words with an overlap of 180 words. The) Tj
+/F1 10.5 Tf
+1 0 0 1 54 123 Tm
+(overlap helps preserve context across chunk boundaries. For example, if a paragraph begins in) Tj
+/F1 10.5 Tf
+1 0 0 1 54 108 Tm
+(one chunk and continues into another, overlap reduces the chance that important meaning is) Tj
+/F1 10.5 Tf
+1 0 0 1 54 93 Tm
+(lost.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 71 Tm
+(This is where the project applies the RAG principle of preparing a document for retrieval.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 3) Tj
+ET
+endstream
+endobj
+12 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 13 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 3647
+>>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 730 Tm
+(8. Feature 4: Embeddings with Gemini) Tj
+/F1 10.5 Tf
+1 0 0 1 54 700 Tm
+(After chunking, the system must understand the meaning of each chunk in a machine-comparable) Tj
+/F1 10.5 Tf
+1 0 0 1 54 685 Tm
+(way. That is the purpose of embeddings.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 663 Tm
+(The embed_texts\(\) function calls the Gemini embedding model for each chunk. The result is) Tj
+/F1 10.5 Tf
+1 0 0 1 54 648 Tm
+(stored as a vector, which is a list of numbers representing the semantic meaning of the text.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 626 Tm
+(The project uses the Gemini embedding model defined as EMBEDDING_MODEL. These embeddings are) Tj
+/F1 10.5 Tf
+1 0 0 1 54 611 Tm
+(not shown to the user, but they are the backbone of the retrieval step.) Tj
+/F2 14 Tf
+1 0 0 1 54 585 Tm
+(9. Feature 5: Section Prompt and Similarity Matching) Tj
+/F1 10.5 Tf
+1 0 0 1 54 555 Tm
+(If the user enters a section or topic prompt, the app treats that prompt as a retrieval query.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 540 Tm
+(For example, a user might type "methodology", "causes of inflation", or "chapter two".) Tj
+/F1 10.5 Tf
+1 0 0 1 54 518 Tm
+(The app embeds the user prompt, compares it with every chunk embedding using cosine) Tj
+/F1 10.5 Tf
+1 0 0 1 54 503 Tm
+(similarity, then ranks the chunks from most relevant to least relevant.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 481 Tm
+(This happens in select_relevant_context\(\) and cosine_similarity\(\). The highest-ranking chunks) Tj
+/F1 10.5 Tf
+1 0 0 1 54 466 Tm
+(become the context sent to Gemini for MCQ generation.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 444 Tm
+(This is the clearest application of RAG in the project: retrieve the most relevant document) Tj
+/F1 10.5 Tf
+1 0 0 1 54 429 Tm
+(sections before asking the generative model to create questions.) Tj
+/F2 14 Tf
+1 0 0 1 54 403 Tm
+(10. Feature 6: Whole-Document Behavior When No Prompt Is Given) Tj
+/F1 10.5 Tf
+1 0 0 1 54 373 Tm
+(If the user does not provide a section prompt, the system does not perform focused similarity) Tj
+/F1 10.5 Tf
+1 0 0 1 54 358 Tm
+(retrieval. Instead, it uses the broader document context, limited by) Tj
+/F1 10.5 Tf
+1 0 0 1 54 343 Tm
+(MAX_GENERATION_CONTEXT_CHARS to avoid sending too much text to the model.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 321 Tm
+(This matches the requirement that if there is no user prompt, the app should use the whole) Tj
+/F1 10.5 Tf
+1 0 0 1 54 306 Tm
+(document for question generation as much as practical within model and quota limits.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 284 Tm
+(The function limit_context\(\) protects the app from oversized prompts and helps reduce token) Tj
+/F1 10.5 Tf
+1 0 0 1 54 269 Tm
+(usage, which is especially important when using free API quota.) Tj
+/F2 14 Tf
+1 0 0 1 54 243 Tm
+(11. Feature 7: Prompt Template for MCQ Generation) Tj
+/F1 10.5 Tf
+1 0 0 1 54 213 Tm
+(Once the relevant context is selected, the app builds a structured prompt for Gemini. The) Tj
+/F1 10.5 Tf
+1 0 0 1 54 198 Tm
+(prompt tells Gemini how many questions to create, what focus area to use, and what JSON format) Tj
+/F1 10.5 Tf
+1 0 0 1 54 183 Tm
+(to return.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 161 Tm
+(The generate_questions\(\) function is responsible for this. It instructs the model to use only) Tj
+/F1 10.5 Tf
+1 0 0 1 54 146 Tm
+(facts supported by the context, create exactly four options per question, identify the correct) Tj
+/F1 10.5 Tf
+1 0 0 1 54 131 Tm
+(answer index, and provide an explanation.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 109 Tm
+(This is the generation part of RAG: the retrieved context is combined with an instruction) Tj
+/F1 10.5 Tf
+1 0 0 1 54 94 Tm
+(prompt to produce useful output.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 4) Tj
+ET
+endstream
+endobj
+14 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 15 0 R
+>>
+endobj
+15 0 obj
+<<
+/Length 3450
+>>
+stream
+BT
+/F2 14 Tf
+1 0 0 1 54 730 Tm
+(12. Feature 8: JSON Parsing and Question Sanitization) Tj
+/F1 10.5 Tf
+1 0 0 1 54 700 Tm
+(The app expects Gemini to return JSON. The parse_json_response\(\) function reads that JSON, and) Tj
+/F1 10.5 Tf
+1 0 0 1 54 685 Tm
+(sanitize_question\(\) makes sure every question has four options, a valid answer index, a unique) Tj
+/F1 10.5 Tf
+1 0 0 1 54 670 Tm
+(ID, and an explanation.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 648 Tm
+(This makes the output safer for the interface. Even if the model returns a slightly imperfect) Tj
+/F1 10.5 Tf
+1 0 0 1 54 633 Tm
+(structure, the app tries to normalize it before showing the questions to the user.) Tj
+/F2 14 Tf
+1 0 0 1 54 607 Tm
+(13. Feature 9: Answer Selection, Verification, and Score) Tj
+/F1 10.5 Tf
+1 0 0 1 54 577 Tm
+(After MCQs are displayed, the user selects one answer for each question using radio buttons.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 555 Tm
+(The app verifies correctness locally by comparing the selected option index with the) Tj
+/F1 10.5 Tf
+1 0 0 1 54 540 Tm
+(answer_index generated by Gemini. This happens in render_quiz\(\) when the user submits answers.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 518 Tm
+(The score is calculated by counting the number of correct answers and displaying it as score) Tj
+/F1 10.5 Tf
+1 0 0 1 54 503 Tm
+(divided by total questions.) Tj
+/F2 14 Tf
+1 0 0 1 54 477 Tm
+(14. Feature 10: Corrections and Explanations) Tj
+/F1 10.5 Tf
+1 0 0 1 54 447 Tm
+(After submission, render_results\(\) displays each question, the user answer, the correct) Tj
+/F1 10.5 Tf
+1 0 0 1 54 432 Tm
+(answer, and the correction explanation.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 410 Tm
+(This turns the app from a simple quiz generator into a learning tool. The correction stage) Tj
+/F1 10.5 Tf
+1 0 0 1 54 395 Tm
+(helps the user understand why an answer is right or wrong.) Tj
+/F2 14 Tf
+1 0 0 1 54 369 Tm
+(15. Feature 11: Regeneration and New Quiz Tabs) Tj
+/F1 10.5 Tf
+1 0 0 1 54 339 Tm
+(The app supports a repeated workflow. After answering and viewing corrections, the user can) Tj
+/F1 10.5 Tf
+1 0 0 1 54 324 Tm
+(generate again in the same tab or create a new quiz tab from the sidebar.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 302 Tm
+(Streamlit session state is used to store tabs, questions, answers, submission status, and) Tj
+/F1 10.5 Tf
+1 0 0 1 54 287 Tm
+(scores. Functions such as ensure_state\(\), start_new_tab\(\), load_active_tab\(\),) Tj
+/F1 10.5 Tf
+1 0 0 1 54 272 Tm
+(save_active_tab\(\), and reset_quiz\(\) manage this loop.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 250 Tm
+(This satisfies the requirement that the user should be able to upload another document and) Tj
+/F1 10.5 Tf
+1 0 0 1 54 235 Tm
+(continue using the system like a while loop.) Tj
+/F2 14 Tf
+1 0 0 1 54 209 Tm
+(16. Where RAG Appears in This Project) Tj
+/F1 10.5 Tf
+1 0 0 1 66 179 Tm
+(- Ingestion: extract_document_text\(\) reads the uploaded document.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 160 Tm
+(- Chunking: chunk_text\(\) splits the document into overlapping chunks.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 141 Tm
+(- Embedding: embed_texts\(\) creates Gemini embeddings for chunks and prompts.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 122 Tm
+(- Retrieval: select_relevant_context\(\) chooses the most relevant chunks using cosine) Tj
+/F1 10.5 Tf
+1 0 0 1 66 107 Tm
+(similarity.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 88 Tm
+(- Augmentation: generate_questions\(\) inserts the retrieved context into the MCQ prompt) Tj
+/F1 10.5 Tf
+1 0 0 1 66 73 Tm
+(template.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 5) Tj
+ET
+endstream
+endobj
+16 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 17 0 R
+>>
+endobj
+17 0 obj
+<<
+/Length 1919
+>>
+stream
+BT
+/F1 10.5 Tf
+1 0 0 1 66 730 Tm
+(- Generation: Gemini generates grounded multiple-choice questions from the retrieved) Tj
+/F1 10.5 Tf
+1 0 0 1 66 715 Tm
+(context.) Tj
+/F1 10.5 Tf
+1 0 0 1 66 696 Tm
+(- Feedback loop: the app scores user answers and shows corrections, allowing repeated) Tj
+/F1 10.5 Tf
+1 0 0 1 66 681 Tm
+(quiz generation.) Tj
+/F2 14 Tf
+1 0 0 1 54 658 Tm
+(17. Practical Limitations and Improvements) Tj
+/F1 10.5 Tf
+1 0 0 1 54 628 Tm
+(The app depends on Gemini API quota. If the free quota is exhausted, generation may fail until) Tj
+/F1 10.5 Tf
+1 0 0 1 54 613 Tm
+(quota resets or another key/project is used.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 591 Tm
+(The current implementation stores data in Streamlit session state, which is suitable for a) Tj
+/F1 10.5 Tf
+1 0 0 1 54 576 Tm
+(local prototype but not long-term multi-user persistence.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 554 Tm
+(Possible improvements include adding a vector database such as FAISS or Chroma, storing) Tj
+/F1 10.5 Tf
+1 0 0 1 54 539 Tm
+(uploaded document embeddings for reuse, adding difficulty levels, exporting quiz results,) Tj
+/F1 10.5 Tf
+1 0 0 1 54 524 Tm
+(supporting more file types, and adding authentication for multi-user deployment.) Tj
+/F2 14 Tf
+1 0 0 1 54 498 Tm
+(18. Conclusion) Tj
+/F1 10.5 Tf
+1 0 0 1 54 468 Tm
+(This project applies the core idea of RAG to an educational document question-generation) Tj
+/F1 10.5 Tf
+1 0 0 1 54 453 Tm
+(workflow. It reads a user document, breaks it into chunks, embeds the chunks, retrieves the) Tj
+/F1 10.5 Tf
+1 0 0 1 54 438 Tm
+(most relevant context, and uses Gemini to generate MCQs grounded in that context.) Tj
+/F1 10.5 Tf
+1 0 0 1 54 416 Tm
+(The result is an interactive Streamlit application that can help users study documents by) Tj
+/F1 10.5 Tf
+1 0 0 1 54 401 Tm
+(turning them into quizzes, checking answers, scoring performance, and providing corrections.) Tj
+/F1 9 Tf
+1 0 0 1 516 32 Tm
+(Page 6) Tj
+ET
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000147 00000 n 
+0000000196 00000 n 
+0000000266 00000 n 
+0000000341 00000 n 
+0000000483 00000 n 
+0000001197 00000 n 
+0000001339 00000 n 
+0000005444 00000 n 
+0000005588 00000 n 
+0000009236 00000 n 
+0000009380 00000 n 
+0000013080 00000 n 
+0000013224 00000 n 
+0000016727 00000 n 
+0000016871 00000 n 
+trailer
+<<
+/Size 18
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+18843
+%%EOF
